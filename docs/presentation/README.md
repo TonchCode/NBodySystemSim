@@ -5,4 +5,3 @@ in each slide file) that say what to say and which doc section backs it. Order: 
 The rendered deck lives as a private claude.ai artifact (link in the owner's notes); these files
 are the canonical copy.
 
-Placeholders still to fill on the cover: `[Course name]`, `[Date]`.
