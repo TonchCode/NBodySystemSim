@@ -196,9 +196,10 @@ centered("Факултет по електроника и автоматика",
 centered("Дисциплина ПСХА", 13, after=100)
 centered("КУРСОВ ПРОЕКТ", 16, True, after=18)
 centered("Гравитационна задача за N тела върху NVIDIA RTX 4080 SUPER", 20, True, after=8)
-centered("Техники за балансиране на натоварването при директно сумиране и Barnes-Hut", 14, after=150)
+centered("Техники за балансиране на натоварването", 14, after=0)
+centered("при директно сумиране и Barnes‑Hut", 14, after=150)
 info = doc.add_paragraph()
-info.paragraph_format.left_indent = Cm(7.5)
+info.paragraph_format.left_indent = Cm(6.5)
 # the faculty number stays out of the public repo: title.local.txt (git-ignored), one line each
 local = HERE / "title.local.txt"
 extra = local.read_text(encoding="utf8").splitlines() if local.exists() else []
