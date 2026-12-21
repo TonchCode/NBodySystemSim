@@ -203,7 +203,7 @@ info.paragraph_format.left_indent = Cm(7.5)
 local = HERE / "title.local.txt"
 extra = local.read_text(encoding="utf8").splitlines() if local.exists() else []
 for line in ["Студент: Тончо Ангелов Николов"] + [x for x in extra if x.strip()] + [
-             "Специалност: Компютърни системи и технологии"]:
+             "Специалност: Компютърни системи и технологии", "Ръководител: доц. д-р М. Маринова"]:
     runs(info, line, 12)
     info.add_run().add_break()
 centered("Пловдив, декември 2026 г.", 12, before=130)
