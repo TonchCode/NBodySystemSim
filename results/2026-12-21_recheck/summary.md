@@ -18,3 +18,19 @@ Same flags as the clean rerun (plummer, theta 0.5, warmup 300 ms, 11 runs, batch
 - Speedup #7 over #5 at 1M today: 38.14/7.07 = 5.4× (October 5.76×).
 - Accuracy matches: #5 rms 6.56e-3, #7 rms 4.71e-3 (run 1, validated).
 - Rebuilt binary hash differs from Oct `2b789683…` (toolchain updated since), see binary_hash*.txt.
+
+## Clean run (13:11, AnyDesk disconnected by the owner)
+
+The AnyDesk-quiet probe failed (PowerShell execution policy blocked `anydesk_gpu.ps1`, so it printed
+nothing) and the script fell back to its 8-minute timeout. At run time the GPU idle load was 1 %
+at 210 MHz (9-13 % before), so the background was quiet. Log: `clean_run_log.txt`.
+
+| Config | Oct | clean rep 1 | clean rep 2 |
+|---|---|---|---|
+| #5 bh_sorted leaf 32 b256 | 34.45 | 35.50 | 35.51 |
+| #7 bh_warp leaf 16 b64 | 5.99 | 6.68 | 6.80 |
+
+SM median 2685 MHz (Oct 2760, -2.7 %). #5 is explained by clock + noise; #7 stays ~10 % slower after
+the clock. Speedup 5.3x (Oct 5.76x). The October code gives the same times today, so the most
+likely cause of the remaining #7 gap is driver 621.47; not proven (no rollback). Per-process GPU
+counters before the run: AnyDesk 2.1 %, Claude app 0.4 %, all other apps ~0.
