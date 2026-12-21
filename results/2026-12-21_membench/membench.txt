@@ -1,0 +1,17 @@
+device: NVIDIA GeForce RTX 4080 SUPER, cc 8.9, 80 SMs, L2 64 MB, max SM clock 2610 MHz
+
+== latency (single-thread dependent pointer chase, 128 B lines, median of 5) ==
+level   footprint      hops   cycles/hop   ns/hop   (cycles/ns = effective GHz)
+L1            16 KB   1048576        42.4
+shared        16 KB   1048576        25.9
+L2          8192 KB    524288       326.0
+DRAM256   262144 KB   2097152       669.7
+DRAM1G   1048576 KB   2097152       670.3
+clock check: DRAM chase 246.5 ns/hop by events; SM clock during chase ~2.72 GHz
+
+== bandwidth (grid-stride float4, median of 20) ==
+DRAM read, 1 GB                721.7 GB/s   (min 358.6, max 728.7)
+DRAM copy, 1 GB (R+W)          588.6 GB/s   (min 458.6, max 630.4)
+L2-resident read, 32 MB       2588.3 GB/s   (min 1734.5, max 2604.8)
+PCIe H2D pinned, 256 MB         23.9 GB/s   (min 23.2, max 24.0)
+PCIe D2H pinned, 256 MB         26.2 GB/s   (min 24.7, max 26.3)

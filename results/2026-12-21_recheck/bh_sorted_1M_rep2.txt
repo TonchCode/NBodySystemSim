@@ -1,0 +1,9 @@
+# device  NVIDIA GeForce RTX 4080 SUPER  sm_89  80 SMs  boost 2610 MHz  CUDA driver 13050 runtime 13050
+# launch  grid=4096 block=256 q=1 prefetch=-1 unroll=-1  regs=40 smem=0 B  resident 6 blocks/SM (100% occupancy)  blocks/SM=51.20 (busiest 52)  waves=8.53
+# ic=plummer seed=42 theta=0.5 leaf=32 mass_spectrum=equal bh_mass=0.01 ic_hash=d05ab553b27cfaed | mass total 1.000000000, min 9.537e-07, max 9.537e-07 (max/min 1) | dt advisory 1.65e-01 (dt 0.001)
+kernel=bh_sorted n=1048576 block=256 q=1 prefetch=-1 unroll=-1 runs=11 batch=1  median=38.2669 ms  min=37.8501  max=39.4647  28732.722 G N^2-equivalent interactions/s (not the tree rate; see the work: line)
+phases (median of 11, ms):  keys 0.0584  sort 0.2365  tree 0.3256  order 0.0010  traverse 37.5132  | build(keys+sort+tree) 0.6205  order 0.0010  traverse 37.5132  sum 38.2822  (production total 38.2669)
+work: 1414.6 interactions/body (1.483e+09 total), 1555.3 nodes popped/body | per-warp max/mean 1.076 (median warp 1.071) | SIMT eff interactions 0.158, pops 0.976 | warp-cost max/mean 1.25 | traversal 39.5 G interactions/s
+rates: real 38.76 G interactions/s over the full pipeline (38.2669 ms), 39.54 over the traversal; N^2-equivalent 28732.7 G/s
+tree: max depth 34, push depth 26 -> stack bound 28 (capacity: per-thread 96, warp 64), duplicate keys 0 (0.000% of bodies)
+gates: not evaluated (--no-validate)

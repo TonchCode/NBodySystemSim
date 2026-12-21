@@ -1,0 +1,2 @@
+driver_version, utilization.gpu [%], clocks.current.sm [MHz]
+621.47, 12 %, 210 MHz
