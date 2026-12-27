@@ -157,7 +157,7 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
 </style>
 
 <header class="top">
-  <h1>N-body по паметта на AD103<small>RTX 4080 SUPER · истинските алгоритми върху схематичен модел на GPU-то</small></h1>
+  <h1>N-body по паметта на AD103<small>RTX 4080 SUPER · истинските алгоритми върху схематичен модел на GPU</small></h1>
   <div class="ctrls">
   <div class="grp"><label for="selMode">Режим</label>
     <select id="selMode">
@@ -178,9 +178,9 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
   <div class="grp transport" role="group" aria-label="Управление">
     <button id="bReset" title="Към началото на времевата стъпка">⏮</button>
     <button id="bBack" title="Стъпка назад (←)">◀</button>
-    <button id="bPlay" title="Пусни / спри (интервал)">▶ пусни</button>
+    <button id="bPlay" title="Старт / пауза (интервал)">▶ старт</button>
     <button id="bFwd" title="Стъпка напред (→)">▶|</button>
-    <button id="bEnd" title="До края на ядрото (Shift+→)">⏭</button>
+    <button id="bEnd" title="До края на кернела (Shift+→)">⏭</button>
   </div>
   <div class="grp"><label for="selSpeed">Скорост</label>
     <select id="selSpeed">
@@ -198,7 +198,7 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
 
 <main>
 <section class="panel" id="pE" aria-label="Стъпка">
-  <div id="timeline" role="group" aria-label="Ядра в стъпката"></div>
+  <div id="timeline" role="group" aria-label="Кернели в стъпката"></div>
   <div class="stepper">
     <div aria-live="polite" class="captxt">
       <p id="stepno" class="mono"></p>
@@ -209,7 +209,7 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
     <div id="why" hidden><h3>Защо?</h3><p id="whyTxt"></p></div>
   </div>
   <div class="pathwrap">
-    <div class="pathhead"><h2>Път в паметта</h2><span class="note">отляво далеч и бавно, отдясно близо и бързо · латентност в цикли · <b>⌒</b> горе: четене към регистрите · <b>‿</b> долу, пунктир: запис обратно</span><span class="mono busy" id="busyTxt">заети SM: 0 / 80</span></div>
+    <div class="pathhead"><h2>Път в паметта</h2><span class="note">отляво далеч и бавно, отдясно близо и бързо · латентност в тактове · <b>⌒</b> горе: четене към регистрите · <b>‿</b> долу, пунктир: запис обратно</span><span class="mono busy" id="busyTxt">заети SM: 0 / 80</span></div>
     <div id="path"></div>
   </div>
 </section>
@@ -236,7 +236,7 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
           <button role="tab" id="tabSM" aria-selected="false" data-tab="sm">Един SM</button>
           <button role="tab" id="tabTree" aria-selected="false" data-tab="tree">Дърво + warp</button>
           <button role="tab" id="tabPipe" aria-selected="false" data-tab="pipe">Конвейер</button>
-          <button id="bPin" aria-pressed="false" title="Задръж този раздел (Esc освобождава)"><svg viewBox="0 0 16 16" width="14" height="14" style="display:inline;width:14px;vertical-align:-2px"><path d="M10 1l5 5-2 1-3 3 0 3-1 1-3-3-4 4-1 0 0-1 4-4-3-3 1-1 3 0 3-3z" fill="currentColor"/></svg> задръж</button>
+          <button id="bPin" aria-pressed="false" title="Закрепване на раздела (Esc освобождава)"><svg viewBox="0 0 16 16" width="14" height="14" style="display:inline;width:14px;vertical-align:-2px"><path d="M10 1l5 5-2 1-3 3 0 3-1 1-3-3-4 4-1 0 0-1 4-4-3-3 1-1 3 0 3-3z" fill="currentColor"/></svg> закрепи</button>
         </div>
         <span class="note" id="tabHint">разделът сам следва стъпката</span>
       </div>
@@ -253,7 +253,7 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
         <div class="pipe" id="pipeChips"></div>
         <p class="note" style="margin:0 0 4px">Масивът с телата във VRAM, цвят = Morton ключ:</p>
         <canvas class="strip" id="strip" width="600" height="28"></canvas>
-        <p class="note">При 1M ядро 6 (обхождането) взема над 90 % от времето на стъпката (измерено); строенето на дървото е 1,6 % от стъпката при 1M и 12,6 % при N = 65 536.</p>
+        <p class="note">При 1M кернел 6 (обхождането) взема над 90 % от времето на стъпката (измерено); строенето на дървото е 1,6 % от стъпката при 1M и 12,6 % при N = 65 536.</p>
       </div>
     </section>
 </div>
@@ -262,23 +262,23 @@ canvas#gal{max-width:min(100%, 540px);margin-inline:auto}
   <section class="panel" id="pF" aria-label="Броячи на модела">
     <div class="ph"><h2>Броячи</h2><span class="chip">модел в браузъра</span></div>
     <div class="tablewrap"><table id="tF"></table></div>
-    <p class="note" id="fNote">Броячите описват модела в браузъра, не хардуера. Сравнявай посоката (кое е по-голямо), не абсолютните стойности. L1 е мащабиран модел (LRU, редове по 128 B): с истинските 128 KB малкото N би се събрало изцяло.</p>
+    <p class="note" id="fNote">Броячите описват модела в браузъра, не хардуера. Сравнявайте посоката (кое е по-голямо), не абсолютните стойности. L1 е мащабиран модел (LRU, редове по 128 B): с истинските 128 KB малкото N би се побрало изцяло.</p>
   </section>
   <section class="panel" id="pG" aria-label="Измерено">
     <div class="ph"><h2>Измерено на RTX 4080 SUPER</h2><span class="chip m">Nsight Compute</span></div>
     <div class="tablewrap"><table id="tG"></table></div>
-    <p class="note">DRAM е около 1 % дори при #4 и #5: дървото се събира в 64 MB L2. Пречката е L1 ↔ L2, не VRAM.</p>
+    <p class="note">DRAM е около 1 % дори при #4 и #5: дървото се побира в 64 MB L2. Пречката е L1 ↔ L2, не VRAM.</p>
     <p class="foot">Конфигурация: #1 при N = 65 536, блок 256; #4, #5, #7 при N = 1M (#5: лист 32, блок 256; #7: лист 16, блок 64). Едно стартиране под ncu, кешовете се изчистват между проходите, затова времената не са сравними с бенчмарка. Източник: results/2026-10-22_ncu/summary.md.</p>
   </section>
 </div>
 <details class="panel notes">
   <summary>Бележки към модела и източници</summary>
   <ul>
-    <li>Латентност: регистри ~0 · shared ~30 · L1 ~32 · L2 ~270–285 · VRAM ~570 цикъла. Измерено на RTX 4090, същата архитектура Ada (Luo et al. 2025).</li>
-    <li>VRAM 16 GB GDDR6X · 256 бита · 736 GB/s · 8 контролера. PCIe 4.0 x16 ≈ 31,5 GB/s в посока.</li>
+    <li>Латентност: регистри ~0 · shared ~26 · L1 ~42 · L2 ~326 · VRAM ~670 такта. Измерено на тази RTX 4080 SUPER с микротест (tools/microbench/membench.cu, 21.12.2026).</li>
+    <li>VRAM 16 GB GDDR6X · 256 бита · 8 контролера · 736 GB/s теоретично, 722 GB/s измерено при четене. PCIe 4.0 x16: 31,5 GB/s в посока теоретично, 24–26 GB/s измерено.</li>
     <li>Разпределението на 40-те TPC по 7-те GPC не е публикувано, затова рамката на чипа е схематична. Блоковете отиват по SM поред: реалният планировчик не е документиран.</li>
     <li>Пакетите летят за време ∝ √латентност, условно. Tensor ядрата (320) и RT ядрата (80) съществуват, но проектът не ги използва.</li>
-    <li>Тук ε = 0,05 (в кода е 0,01), за да е стабилно при малко N. Morton ключът тук е 10 бита на ос (в кода 21). Симулацията е 3D; виждаш я отгоре (x, y).</li>
+    <li>Тук ε = 0,05 (в кода е 0,01), за да е стабилно при малко N. Morton ключът тук е 10 бита на ос (в кода 21). Симулацията е 3D; показана е отгоре (x, y).</li>
   </ul>
 </details>
 </main>
@@ -562,7 +562,7 @@ function stepsAP(ts, kernel, add) {
   ts.selWarp = selW; ts.selLane = S.selBody % 32; ts.selSM = selB % NSM;
   const apCnt = (tilesDone, extra) => ({ ap: true, tiles: tilesDone, nT, nB, busy, ...extra });
   kernel("allPairsTiledKernel", "ap_tiled");
-  add({ id: "A1", tab: "chip", cap: `Стартиране на ядрото: N/256 = ${nB} блока по 256 нишки, по една нишка на тяло.`, where: `Всеки блок отива на един SM. ${busy < NSM ? `<b>${NSM - busy} от 80 SM стоят празни.</b>` : "Всички 80 SM имат работа."}`, why: busy < NSM ? "При малко N блоковете са твърде малко: GPU-то е недонатоварено, колкото и бърз да е кодът вътре в блока." : "При това N има поне един блок на SM.", gal: { who: true }, busy, cnt: apCnt(0) });
+  add({ id: "A1", tab: "chip", cap: `Стартиране на кернела: N/256 = ${nB} блока по 256 нишки, по една нишка на тяло.`, where: `Всеки блок отива на един SM. ${busy < NSM ? `<b>${NSM - busy} от 80 SM стоят празни.</b>` : "Всички 80 SM имат работа."}`, why: busy < NSM ? "При малко N блоковете са твърде малко: картата е недонатоварена, колкото и бърз да е кодът вътре в блока." : "При това N има поне един блок на SM.", gal: { who: true }, busy, cnt: apCnt(0) });
   add({ id: "A2", tab: "sm", cap: "Всяка нишка зарежда своето тяло в регистрите си.", where: `${badge("L2")} → ${badge("R")}: kickDrift току-що е записал позициите, затова са в L2. По един float4 (16 B) на нишка; 32 нишки = 512 B, една заявка на warp (coalesced).`, gal: { all: LV.R }, busy, pk: [{ from: "L2", sms: busy, lv: LV.L2, fat: true }], sm: { reg: true }, cnt: apCnt(0) });
   for (let t = 0; t < nT; t++) {
     const tile = [t * TILE, (t + 1) * TILE];
@@ -571,7 +571,7 @@ function stepsAP(ts, kernel, add) {
     if (t === 0) {
       add({ id: "A5", tab: "sm", tile: t, j: 0, cap: "Вътрешен цикъл, j = 0: всички нишки четат shared[0], един и същ адрес (broadcast).", where: `${badge("S")} → ${badge("R")}: една заявка към shared стига до всичките 32 ленти на warp-а.`, why: "Всяко заредено тяло се използва 256 пъти, от всяка нишка в блока. Изчисленията на прочетен байт са много, затова all-pairs е ограничен от изчисленията (compute-bound), а не от паметта.", chips: ["issue slots 68 % (ncu, N = 65 536)", "L2 1,6 %", "DRAM 0,5 %"], gal: { all: LV.R, range: [t * TILE, t * TILE + 1], rangeLv: LV.S, ring: true, dimRest: true, tileRing: tile }, busy, sm: { shared: "bcast", lanes: "all" }, cnt: apCnt(t, { j: 1 }) });
       add({ id: "A6", tab: "sm", tile: t, j: 0, cap: "Взаимодействие: r = xⱼ − xᵢ; d² = r·r + ε²; inv = rsqrt(d²); s = mⱼ·inv³; a += r·s. Около 20 FLOP.", where: `Всичко е в ${badge("R")}. rsqrt отива в SFU: 16 на такт на SM, срещу 128 FMA на такт.`, gal: { all: LV.R, range: [t * TILE, t * TILE + 1], rangeLv: LV.S, ring: true, dimRest: true, tileRing: tile }, busy, sm: { fma: true, sfu: true, lanes: "all" }, cnt: apCnt(t, { j: 1 }) });
-      add({ id: "A6", tab: "sm", tile: t, j: 1, cap: "j = 1: същото със следващото тяло от плочката. Останалите 254 са еднакви; ⏭ прескача до края на ядрото.", where: `${badge("S")} → ${badge("R")}, после FMA и SFU.`, gal: { all: LV.R, range: [t * TILE + 1, t * TILE + 2], rangeLv: LV.S, ring: true, dimRest: true, tileRing: tile }, busy, sm: { fma: true, sfu: true, shared: "bcast", lanes: "all" }, cnt: apCnt(t, { j: 2 }) });
+      add({ id: "A6", tab: "sm", tile: t, j: 1, cap: "j = 1: същото със следващото тяло от плочката. Останалите 254 са еднакви; ⏭ прескача до края на кернела.", where: `${badge("S")} → ${badge("R")}, после FMA и SFU.`, gal: { all: LV.R, range: [t * TILE + 1, t * TILE + 2], rangeLv: LV.S, ring: true, dimRest: true, tileRing: tile }, busy, sm: { fma: true, sfu: true, shared: "bcast", lanes: "all" }, cnt: apCnt(t, { j: 2 }) });
     } else {
       add({ id: "A5", tab: "sm", tile: t, j: 255, cap: `j = 0..255 за плочка ${t + 1}: 256 четения от shared (broadcast) и 256 взаимодействия на нишка.`, where: `${badge("S")} → ${badge("R")}; нищо не отива към L2 или VRAM.`, gal: { all: LV.R, range: tile, rangeLv: LV.S, ring: true }, busy, sm: { fma: true, sfu: true, shared: "bcast", lanes: "all" }, cnt: apCnt(t + 1) });
     }
@@ -597,15 +597,15 @@ function stepsTree(ts, kernel, add) {
   const N = ts.N, m = ts.mode, R = ts.run, busy = R.busySM; ts.selSM = R.sm;
   const kbusy = Math.min(NSM, Math.ceil(N / 256));
   kernel("1 кутия", "1 кутия");
-  add({ id: "B1", tab: "pipe", pipe: 1, cap: "Ядро 1, ограничаваща кутия: паралелна редукция на min и max по всички тела.", where: `${badge("V")} → ${badge("R")} → ${badge("S")} (редукция в блока) → ${badge("V")}.`, gal: { all: LV.V, bbox: true }, busy: Math.min(NSM, 160), cnt: { tree: true, phase: "build" } });
+  add({ id: "B1", tab: "pipe", pipe: 1, cap: "Кернел 1, ограничаваща кутия: паралелна редукция на min и max по всички тела.", where: `${badge("V")} → ${badge("R")} → ${badge("S")} (редукция в блока) → ${badge("V")}.`, gal: { all: LV.V, bbox: true }, busy: Math.min(NSM, 160), cnt: { tree: true, phase: "build" } });
   kernel("2 Morton", "2 Morton");
-  add({ id: "B2", tab: "pipe", pipe: 2, strip: "orig", cap: "Ядро 2, Morton ключове: координатите се квантуват и битовете им се преплитат, по едно число на тяло.", where: `${badge("V")} → ${badge("R")} → ${badge("V")}. Ключът е ((x̂ << 2) | (ŷ << 1) | ẑ) след разреждане на битовете.`, why: "Близки ключове означават близки тела. На това стъпват #5 и #7.", gal: { all: LV.V, curve: true, bbox: true }, busy: kbusy, cnt: { tree: true, phase: "build" } });
+  add({ id: "B2", tab: "pipe", pipe: 2, strip: "orig", cap: "Кернел 2, Morton ключове: координатите се квантуват и битовете им се преплитат, по едно число на тяло.", where: `${badge("V")} → ${badge("R")} → ${badge("V")}. Ключът е ((x̂ << 2) | (ŷ << 1) | ẑ) след разреждане на битовете.`, why: "Близки ключове означават близки тела. На това стъпват #5 и #7.", gal: { all: LV.V, curve: true, bbox: true }, busy: kbusy, cnt: { tree: true, phase: "build" } });
   kernel("3 сортиране", "3 сорт");
-  add({ id: "B3", tab: "pipe", pipe: 3, strip: "sorted", cap: "Ядро 3, радикс сортиране (CUB) по ключ. Масивът във VRAM се пренарежда.", where: `${badge("V")} ↔ ${badge("L2")}, няколко прохода. Библиотечно ядро: не го разглобяваме.`, gal: { all: LV.V, curve: true }, busy: NSM, cnt: { tree: true, phase: "build" } });
+  add({ id: "B3", tab: "pipe", pipe: 3, strip: "sorted", cap: "Кернел 3, радикс сортиране (CUB) по ключ. Масивът във VRAM се пренарежда.", where: `${badge("V")} ↔ ${badge("L2")}, няколко прохода. Това е библиотечен кернел и тук не се разглежда подробно.`, gal: { all: LV.V, curve: true }, busy: NSM, cnt: { tree: true, phase: "build" } });
   kernel("4 дърво", "4 дърво");
-  add({ id: "B4", tab: "tree", treeAll: true, cap: "Ядро 4, дърво на Karras: по една нишка на вътрешен възел. Всяка намира своя диапазон от общия префикс на съседните ключове. Без заключвания (locks).", where: `${badge("V")} → ${badge("R")} → ${badge("V")}: N − 1 = ${N - 1} вътрешни възела, всеки записва (ляво, дясно, първо, последно).`, why: "Всеки възел зависи само от сортираните ключове, затова всички се строят наведнъж, а не от корена надолу.", gal: { all: LV.V, boxes: 4 }, busy: kbusy, cnt: { tree: true, phase: "build" } });
+  add({ id: "B4", tab: "tree", treeAll: true, cap: "Кернел 4, дърво на Karras: по една нишка на вътрешен възел. Всяка намира своя диапазон от общия префикс на съседните ключове. Без заключвания (locks).", where: `${badge("V")} → ${badge("R")} → ${badge("V")}: N − 1 = ${N - 1} вътрешни възела, всеки записва (ляво, дясно, първо, последно).`, why: "Всеки възел зависи само от сортираните ключове, затова всички се строят наведнъж, а не от корена надолу.", gal: { all: LV.V, boxes: 4 }, busy: kbusy, cnt: { tree: true, phase: "build" } });
   kernel("5 обобщение", "5 обобщ.");
-  add({ id: "B5", tab: "tree", treeAll: true, counters: true, cap: "Ядро 5, обобщение отдолу нагоре: маса, център на масата и bmax на всеки възел. При родителя има атомарен брояч: първата пристигнала нишка спира, втората изчислява родителя.", where: `${badge("V")} ↔ ${badge("L2")}: atomicAdd(&arrive[node], 1) се изпълнява в L2. Резултатът: COM, M и rc² = bmax² / θ².`, gal: { all: LV.V, boxes: 5 }, busy: kbusy, cnt: { tree: true, phase: "build" } });
+  add({ id: "B5", tab: "tree", treeAll: true, counters: true, cap: "Кернел 5, обобщение отдолу нагоре: маса, център на масата и bmax на всеки възел. При родителя има атомарен брояч: първата пристигнала нишка спира, втората изчислява родителя.", where: `${badge("V")} ↔ ${badge("L2")}: atomicAdd(&arrive[node], 1) се изпълнява в L2. Резултатът: COM, M и rc² = bmax² / θ².`, gal: { all: LV.V, boxes: 5 }, busy: kbusy, cnt: { tree: true, phase: "build" } });
   kernel(m === "4" ? "6 bh_naive" : m === "5" ? "6 bh_sorted" : "6 bh_warp", "6 обхождане");
   const T0 = {
     "4": ["Нишките вземат телата в оригиналния ред: 32-те тела на warp-а са разпръснати по галактиката.", "Различни тела водят до различни пътища в дървото."],
@@ -617,7 +617,7 @@ function stepsTree(ts, kernel, add) {
     if (it >= DETAIL_IT && !S.allDetail) stepsItShort(ts, add, rec, it, busy);
     else if (m === "7") stepsIt7(ts, add, rec, it, busy); else stepsIt45(ts, add, rec, it, busy);
   });
-  add({ id: "Tend", tab: "tree", it: R.trace.length - 1, end: true, cap: `Стекът на warp ${ts.selWarp} е празен след ${R.trace.length} итерации. Запис на ускоренията.`, where: `${badge("R")} → ${badge("L2")} → ${badge("V")}. Останалите warp-ове са минали същото (виж броячите за цялото ядро).`, gal: { trav: R.trace.length - 1, endAll: true }, busy, lanesT: R.trace.length - 1, pk: [{ from: "SM", to: "V", sms: 1, lv: LV.R, fat: true }] });
+  add({ id: "Tend", tab: "tree", it: R.trace.length - 1, end: true, cap: `Стекът на warp ${ts.selWarp} е празен след ${R.trace.length} итерации. Запис на ускоренията.`, where: `${badge("R")} → ${badge("L2")} → ${badge("V")}. Останалите warp-ове са минали същото (виж броячите за целия кернел).`, gal: { trav: R.trace.length - 1, endAll: true }, busy, lanesT: R.trace.length - 1, pk: [{ from: "SM", to: "V", sms: 1, lv: LV.R, fat: true }] });
 }
 
 const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -637,7 +637,7 @@ function stepsIt45(ts, add, rec, it, busy) {
   const pre = `Итерация ${it + 1}: `;
   const missPk = (n, lv) => n ? [{ from: "L2", sms: 1, lv, count: Math.min(32, n) }] : [];
   add({ id: "T1", tab: "tree", it, cap: pre + (rec.nAct === 1 ? "1 активна лента изважда (pop) възел от своя стек." : `${rec.nAct} активни ленти изваждат (pop) по един възел, всяка от своя стек.`), where: `${badge("loc")} local memory → ${badge("L1")}: ${pl(rec.popReq, "заявка", "заявки")}${rec.popReq > 1 ? " (лентите са на различна дълбочина в стека, т.е. на различни редове)" : ""}; ${rec.popMiss} пропускат L1 → ${badge("L2")}.`, gal: { trav: it, phase: 1 }, busy, lanesT: it, sub: 1, pk: missPk(rec.popMiss, LV.loc), smHit: rec.popReq - rec.popMiss });
-  const t2 = m === "4" ? { cap: pre + `лентите четат различни възли: ${pl(rec.nodeReq, "заявка", "отделни заявки")} за ${pl(rec.nAct, "лента", "ленти")}.`, why: "Пречката е L1 ↔ L2: пропускателната способност на L2 е използвана 95 %. Не е VRAM: дървото се събира в 64 MB L2 и DRAM е около 1 %.", chips: ["L2 95 % (ncu, 1M)", "DRAM 1 %", "L1 hit 19 %"] }
+  const t2 = m === "4" ? { cap: pre + `лентите четат различни възли: ${pl(rec.nodeReq, "заявка", "отделни заявки")} за ${pl(rec.nAct, "лента", "ленти")}.`, why: "Пречката е L1 ↔ L2: пропускателната способност на L2 е използвана 95 %. Не е VRAM: дървото се побира в 64 MB L2 и DRAM е около 1 %.", chips: ["L2 95 % (ncu, 1M)", "DRAM 1 %", "L1 hit 19 %"] }
     : { cap: pre + `съседните ленти често искат същия възел: ${pl(rec.nodeReq, "заявка", "заявки")} за ${pl(rec.nAct, "лента", "ленти")}.`, why: null, chips: ["L1 hit 50 % срещу 19 % при #4 (ncu, 1M)"] };
   add({ id: "T2", tab: "tree", it, cap: t2.cap, where: `Възли от ${badge("L1")}: ${rec.nodeReq - rec.nodeMiss} попадения, ${rec.nodeMiss} пропуска → ${badge("L2")}. Под всеки възел: кои ленти го искат.`, why: it < 2 ? t2.why : null, chips: t2.chips, gal: { trav: it, phase: 2 }, busy, lanesT: it, sub: 2, pk: missPk(rec.nodeMiss, LV.L2), smHit: rec.nodeReq - rec.nodeMiss });
   add({ id: "T3", tab: "tree", it, cap: pre + "тест за отваряне във всяка лента: |x − COM|² ≥ rc², където rc² = bmax² / θ², θ = 0,5.", where: `COM и rc² са вече в ${badge("R")}. Резултат: Т ${k["Т"]} · П ${k["П"]} · Л ${k["Л"]} · О ${k["О"]}.`, gal: { trav: it, phase: 3 }, busy, lanesT: it, sub: 3 });
@@ -662,7 +662,7 @@ function stepsIt7(ts, add, rec, it, busy) {
 function buildExplain6(ts, kernel, add) {
   ts.selSM = 0;
   kernel("persistent", "#6 опашка");
-  add({ id: "P1", tab: "chip", cap: "#6: пускат се само толкова блока, колкото се побират едновременно, и те остават живи до края (persistent).", where: "Всички 80 SM са заети от началото до края; работата не се раздава от хардуерния планировчик.", gal: { all: LV.V }, busy: NSM });
+  add({ id: "P1", tab: "chip", cap: "#6: пускат се само толкова блока, колкото се побират едновременно, и те остават активни до края (persistent).", where: "Всички 80 SM са заети от началото до края; работата не се раздава от хардуерния планировчик.", gal: { all: LV.V }, busy: NSM });
   add({ id: "P2", tab: "chip", cap: "Всеки warp взема следващата порция работа от софтуерна опашка: atomicAdd върху един брояч.", where: `Броячът е в ${badge("L2")}; всяко вземане е атомарна операция там.`, gal: { chunks: true }, busy: NSM, chunks: true, pk: [{ from: "SM", to: "L2", sms: 8, lv: LV.R, count: 8 }] });
   add({ id: "P3", tab: "chip", cap: "Четири последователни порции по 32 тела (съседи по Morton, един до друг в галактиката) отиват на четири различни SM: 17, 42, 63 и 5.", where: `Всеки цвят в галактиката е на SM-а със същия цвят. ${badge("L1")} е отделен за всеки SM, затова съседите вече не делят L1. При хардуерния планировчик (#5) те са в един блок, на един SM.`, why: "Хардуерният планировчик държи съседните по Morton warp-ове заедно. Опашката балансира по-добре, но губи локалността в L1 и е по-бавна.", chips: ["0,63–0,97× (по-бавно)"], gal: { chunks: true }, busy: NSM, chunks: true });
 }
@@ -670,7 +670,7 @@ function buildExplain8(ts, kernel, add) {
   ts.selSM = 0;
   kernel("CPU + GPU", "#8 разделяне");
   add({ id: "H1", tab: "chip", cap: "#8: част от телата се смятат на CPU. Данните трябва да минат по PCIe 4.0 x16, около 31,5 GB/s в посока.", where: `${badge("V")} → ${badge("H")} и обратно, на всяка стъпка.`, gal: { split: 0.25 }, busy: NSM, pk: [{ from: "V", to: "H", sms: 0, lv: LV.V, count: 6 }, { from: "H", to: "V", sms: 0, lv: LV.H, count: 6, delay: 0.5 }] });
-  add({ id: "H2", tab: "chip", cap: "При 1M тела преносът струва 2,26 ms на стъпка (измерено). Най-доброто разделяне спечели само +1,3 %.", where: `${badge("H")} PCIe е около 23 пъти по-тесен от ${badge("V")} VRAM (736 GB/s).`, why: "GPU-то е 18,3 пъти по-бързо от най-добрия код за CPU, затова CPU-то може да поеме само малка част. Преносът по PCIe изяжда почти цялата полза.", chips: ["2,26 ms на стъпка при 1M", "+1,3 % в най-добрия случай"], gal: { split: 0.25 }, busy: NSM, pk: [{ from: "V", to: "H", sms: 0, lv: LV.V, count: 6 }] });
+  add({ id: "H2", tab: "chip", cap: "При 1M тела преносът струва 2,26 ms на стъпка (измерено). Най-доброто разделяне спечели само +1,3 %.", where: `${badge("H")} PCIe е с около 30 пъти по-ниска пропускателност от ${badge("V")} VRAM (измерено 24 срещу 722 GB/s).`, why: "GPU е 18,3 пъти по-бърз от най-добрия код за CPU, затова процесорът може да поеме само малка част. Преносът по PCIe отнема почти цялата полза.", chips: ["2,26 ms на стъпка при 1M", "+1,3 % в най-добрия случай"], gal: { split: 0.25 }, busy: NSM, pk: [{ from: "V", to: "H", sms: 0, lv: LV.V, count: 6 }] });
 }
 
 // ============ colours ============
@@ -1055,7 +1055,7 @@ function renderLanes(step) {
   }
   const shown = branchOn ? st.filter(l => l.st === "act" && l.kind === branchOn).length : nAct;
   $("#laneTxt").textContent = `активни ленти: ${shown} / 32`;
-  $("#laneNote").textContent = branchOn ? `сега се изпълнява клон ${branchOn}; останалите чакат` : (m === "4" || m === "5") && st && step.lanesT >= 0 ? "кликни лента, за да избереш нейното тяло" : "";
+  $("#laneNote").textContent = branchOn ? `сега се изпълнява клон ${branchOn}; останалите чакат` : (m === "4" || m === "5") && st && step.lanesT >= 0 ? "щракнете върху лента, за да изберете нейното тяло" : "";
 }
 let branchTick = 0, branchTimer = null;
 function branchCycle(st) { const present = ["Т", "П", "Л", "О"].filter(k => st.some(l => l.st === "act" && l.kind === k)); return present.length ? present[branchTick % present.length] : null; }
@@ -1100,18 +1100,18 @@ function renderF(step) {
   const act = c => c && c.issued ? c.activeLI / c.issued : 0;
   const cmp = TS.cmp;
   const cell = c => c ? fmt(act(c), 1) : "–";
-  t.innerHTML = `<tr><th></th><th class="n">избран warp, досега</th><th class="n">цялото ядро</th></tr>` +
+  t.innerHTML = `<tr><th></th><th class="n">избран warp, досега</th><th class="n">целият кернел</th></tr>` +
     row("заети SM", `${busy} / 80`, `${R.busySM} / 80`) +
     row("активни ленти (средно на инструкция)", s ? `${cell(s)} / 32<div class="gauge"><i style="width:${act(s) / 32 * 100}%"></i></div>` : "–", `${cell(tot)} / 32`) +
     row("L1 попадения", s ? `${pct(s.hits, s.miss)}<div class="sub">${fmt(s.hits)} от ${fmt(s.hits + s.miss)}</div>` : "–", `${pct(tot.hits, tot.miss)}<div class="sub">${fmt(tot.hits)} от ${fmt(tot.hits + tot.miss)}</div>`) +
     row("сектори към L2", s ? fmt(s.sectors) : "–", fmt(tot.sectors)) +
     row("от тях: стекът (local)", s ? fmt(s.stSectors) : "–", `${fmt(tot.stSectors)} (${tot.sectors ? fmt(100 * tot.stSectors / tot.sectors, 0) : 0} %)`) +
     row("взаимодействия", s ? fmt(s.inter) : "–", fmt(tot.inter)) +
-    `<tr><th colspan="3" style="padding-top:10px">Модел, същото дърво, цялото ядро: #4 · #5 · #7</th></tr>` +
+    `<tr><th colspan="3" style="padding-top:10px">Модел, същото дърво, целият кернел: #4 · #5 · #7</th></tr>` +
     row("активни ленти", `${cell(cmp["4"])} · ${cell(cmp["5"])} · ${cell(cmp["7"])}`, "") +
     row("сектори към L2", `${fmt(cmp["4"].sectors)} · ${fmt(cmp["5"].sectors)} · ${fmt(cmp["7"].sectors)}`, "") +
     row("взаимодействия", `${fmt(cmp["4"].inter)} · ${fmt(cmp["5"].inter)} · ${fmt(cmp["7"].inter)}`, "");
-  $("#fNote").textContent = `Броячите описват модела в браузъра, не хардуера: блок ${TREE_BLOCK} нишки, лист ≤ ${LEAF}, θ = 0,5, L1 = ${R.cap} реда по 128 B (LRU) на SM. Опростено: възелът е 32 B в един масив (в CUDA nodeCom, nodeRc2 и nodeInfo са три масива), а push в стека зарежда реда в L1. L1 е мащабиран: с истинските 128 KB малкото N би се събрало изцяло. Сравнявай посоката, не абсолютните стойности.`;
+  $("#fNote").textContent = `Броячите описват модела в браузъра, не хардуера: блок ${TREE_BLOCK} нишки, лист ≤ ${LEAF}, θ = 0,5, L1 = ${R.cap} реда по 128 B (LRU) на SM. Опростено: възелът е 32 B в един масив (в CUDA nodeCom, nodeRc2 и nodeInfo са три масива), а push в стека зарежда реда в L1. L1 е мащабиран: с истинските 128 KB малкото N би се побрало изцяло. Сравнявайте посоката, не абсолютните стойности.`;
 }
 // ============ panel G: measured ============
 function renderG() {
@@ -1125,10 +1125,10 @@ function renderG() {
 // ============ memory path: one row of the hierarchy, far → near ============
 const PATH = [
   { k: "H", name: "host", sz: "CPU + RAM · PCIe ~31,5 GB/s", lat: "много бавно" },
-  { k: "V", name: "VRAM", sz: "16 GB GDDR6X · 736 GB/s", lat: "~570 цикъла" },
-  { k: "L2", name: "L2", sz: "64 MB, обща за 80 SM", lat: "~270–285" },
-  { k: "L1", name: "L1", sz: "128 KB общо с shared", lat: "~32" },
-  { k: "S", name: "shared", sz: "до 100 KB, ръчно управлявана", lat: "~30" },
+  { k: "V", name: "VRAM", sz: "16 GB GDDR6X · 736 GB/s", lat: "~670 такта" },
+  { k: "L2", name: "L2", sz: "64 MB, обща за 80 SM", lat: "~326" },
+  { k: "L1", name: "L1", sz: "128 KB общо с shared", lat: "~42" },
+  { k: "S", name: "shared", sz: "до 100 KB, ръчно управлявана", lat: "~26" },
   { k: "R", name: "регистри", sz: "256 KB на SM", lat: "~0" }];
 const PIDX = Object.fromEntries(PATH.map((p, i) => [p.k, i]));
 function buildPath() {
@@ -1212,7 +1212,7 @@ function galCaption(st) {
 
 // ============ panel E: caption + timeline ============
 function renderE(step) {
-  $("#stepno").textContent = `времева стъпка ${tsBase + history.length} · стъпка ${cur + 1} от ${TS.steps.length} · ядро: ${TS.kernels[step.k].name}`;
+  $("#stepno").textContent = `времева стъпка ${tsBase + history.length} · стъпка ${cur + 1} от ${TS.steps.length} · кернел: ${TS.kernels[step.k].name}`;
   $("#cap1").innerHTML = step.cap; $("#cap2").innerHTML = step.where || "";
   const w = $("#why");
   w.hidden = !step.why;
@@ -1260,7 +1260,7 @@ function go(i) {
 }
 function endKernel() { const k = TS.steps[cur].k, nk = TS.kernels[k + 1]; go(nk ? nk.first - 1 : TS.steps.length - 1); }
 function play(on) {
-  S.playing = on; $("#bPlay").textContent = on ? "❚❚ спри" : "▶ пусни";
+  S.playing = on; $("#bPlay").textContent = on ? "❚❚ пауза" : "▶ старт";
   if (timer) clearInterval(timer); timer = null;
   if (on) { if (!S.speed) { play(false); return; } timer = setInterval(() => go(cur + 1), S.speed); }
 }

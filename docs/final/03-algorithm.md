@@ -178,7 +178,7 @@ the CPU.
 
 ### Step 2: Morton keys (the space-filling curve)
 Divide the cube into a 2²¹ × 2²¹ × 2²¹ grid and take the cell coordinates (x, y, z) as 21-bit
-integers. **Interleave their bits**: z₂₀ y₂₀ x₂₀ z₁₉ y₁₉ x₁₉ … z₀ y₀ x₀. The result is a 63-bit
+integers. **Interleave their bits**: x₂₀ y₂₀ z₂₀ x₁₉ y₁₉ z₁₉ … x₀ y₀ z₀. The result is a 63-bit
 key. Sorting by this key orders the bodies along the **Morton (Z-order) curve**, a path that
 visits every cell and keeps nearby points mostly close together [std].
 
